@@ -147,8 +147,9 @@ static GF_Err vgmdec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool is
 	if (!ctx->opid)
 		ctx->opid = gf_filter_pid_new(filter);
 
-	/* Everything the graph needs is set here, before any data has been read
-	   (AGENTS.md, limit 6): rate and channel count are placeholders,
+	/* Everything the graph needs is set here, before any data has been read:
+	   GPAC resolves the graph from these properties. Rate and channel count
+	   are placeholders,
 	   corrected in process() once vgmstream has parsed the header. */
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_STREAM_TYPE, &PROP_UINT(GF_STREAM_AUDIO));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_CODECID, &PROP_UINT(GF_CODECID_RAW));
